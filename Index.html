@@ -45,14 +45,22 @@ if(params.get("chat")){
   chatPage.style.display="block";
 }
 
-const messages=[
-"Hey…",
-"I hope you’re smiling right now 😊",
-"I don’t know when it happened…",
-"But you slowly became important to me 💫",
-"Talking to you feels easy, warm, real",
-"So I just want to ask you one honest thing…",
-"Will you be mine? 💖"
+const messages = [
+  "Hey…",
+  "I wasn’t sure if I should say this, but honesty felt better than silence.",
+  "Over time, our normal conversations became something I genuinely looked forward to.",
+  "Not because of anything dramatic… just because they felt easy, calm, and real.",
+  "I never felt the need to impress you or explain myself too much.",
+  "And that comfort… it meant more to me than I expected.",
+  "I know you’ve been clear before, and I respect that completely.",
+  "This isn’t pressure, and it isn’t a request for answers.",
+  "It’s just me being truthful, once, in the simplest way.",
+  "I feel something gentle and good for you.",
+  "If you don’t feel the same, that’s okay — truly.",
+  "I’d still respect you, value you, and wish you well.",
+  "But if there’s even a small possibility…",
+  "I just wanted you to know how I feel.",
+  "That’s all. 🌿"
 ];
 
 let i=0;
@@ -65,7 +73,7 @@ function show(){
     chat.scrollTop=9999;
     setTimeout(show,1200);
   } else {
-    btn.innerHTML='<button onclick="yes()">Yes 💕</button>';
+    btn.innerHTML='';
   }
 }
 show();
