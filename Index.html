@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>A Message For You 💬</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{margin:0;font-family:Arial;background:#ece5dd}
+.container{max-width:420px;margin:auto;height:100vh}
+.header{background:#075e54;color:#fff;padding:12px;font-size:18px}
+.chat{padding:10px;overflow-y:auto;height:calc(100vh - 120px)}
+.msg{max-width:75%;padding:10px;margin:8px 0;border-radius:8px;font-size:15px}
+.left{background:#fff}
+.right{background:#dcf8c6;margin-left:auto}
+.center{text-align:center}
+button{padding:10px 20px;border:none;border-radius:20px;background:#25d366;color:#fff;font-size:16px}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="qrPage">
+  <div class="header">One Scan 💌</div>
+  <div class="center" style="padding:20px">
+    <p>Scan this ❤️</p>
+    <img id="qr" width="250">
+  </div>
+</div>
+
+<div class="container" id="chatPage" style="display:none">
+  <div class="header">Someone 💖</div>
+  <div class="chat" id="chat"></div>
+  <div class="center" id="btn"></div>
+</div>
+
+<script>
+const base = window.location.origin + window.location.pathname;
+document.getElementById("qr").src =
+`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${base}?chat=1`;
+
+const params = new URLSearchParams(window.location.search);
+if(params.get("chat")){
+  qrPage.style.display="none";
+  chatPage.style.display="block";
+}
+
+const messages=[
+"Hey…",
+"I hope you’re smiling right now 😊",
+"I don’t know when it happened…",
+"But you slowly became important to me 💫",
+"Talking to you feels easy, warm, real",
+"So I just want to ask you one honest thing…",
+"Will you be mine? 💖"
+];
+
+let i=0;
+function show(){
+  if(i<messages.length){
+    let d=document.createElement("div");
+    d.className="msg left";
+    d.innerText=messages[i++];
+    chat.appendChild(d);
+    chat.scrollTop=9999;
+    setTimeout(show,1200);
+  } else {
+    btn.innerHTML='<button onclick="yes()">Yes 💕</button>';
+  }
+}
+show();
+
+function yes(){
+  document.body.innerHTML=`
+  <div style="height:100vh;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;background:#ff9a9e;
+  color:white;text-align:center">
+    <h1>You made my day… no, my heart 🥹❤️</h1>
+    <p>I promise respect, honesty & lots of smiles ✨</p>
+    <p style="font-size:13px">— From someone who truly cares 💌</p>
+  </div>`;
+}
+</script>
+
+</body>
+</html>
